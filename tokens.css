@@ -1,0 +1,279 @@
+/**
+ * Aki design tokens for mini-apps — the exact HSL values from the host
+ * `frontend/src/index.css`. Light is `:root`; dark is keyed on the SDK's
+ * `[data-theme="dark"]` attribute. Import once from a mini-app's CSS entry.
+ *
+ * Accent color overrides are applied via `[data-color="<key>"]` on the root,
+ * matching the host's themePresets. The SDK's `applyTheme()` sets both
+ * `data-theme` and `data-color` from the iframe URL query params.
+ *
+ * Type comes from `./fonts/fonts.css`, which is the host's own
+ * `frontend/src/fonts/fonts.css` — the same @font-face blocks, the same
+ * latin-only `unicode-range`, and the same `--font-sans` / `--font-mono`
+ * defaults the Aki window is set in. `aki-core`'s build.rs places that
+ * directory here when it materializes the store, so it is absent from the repo
+ * tree and present in every wired `aki-lib/ui`: one authority for Aki's faces,
+ * with no copy to hold equal. Nothing is fetched from a CDN.
+ *
+ * The faces carry their own licences, which are not this package's: the OFL
+ * notices sit beside them and `./fonts/README.md` states which family is Amazon
+ * proprietary and must not reach a public repository. Read it before publishing
+ * an app bundle anywhere but Aki's own marketplace.
+ *
+ * The defaults are only what an app opens on. The family the user actually
+ * chose in Appearance arrives from the host and the SDK's `typography` bridge
+ * overrides `--font-sans` on the root, so an app that reads
+ * `var(--font-sans)` follows the window without knowing any of this.
+ */
+@import './fonts/fonts.css';
+
+/* ─── Default (green) ──────────────────────────────────────────────────────── */
+
+:root {
+  --background: 0 0% 99%;
+  --foreground: 216 20% 5%;
+  --card: 0 0% 97%;
+  --card-foreground: 216 20% 5%;
+  --popover: 0 0% 99%;
+  --popover-foreground: 216 20% 5%;
+  --primary: 142 44% 38%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 214 16% 93%;
+  --secondary-foreground: 216 20% 5%;
+  --muted: 214 14% 92%;
+  --muted-foreground: 216 14% 20%;
+  --accent: 214 14% 94%;
+  --accent-foreground: 216 20% 5%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 14% 89%;
+  --input: 214 14% 90%;
+  --ring: 142 44% 38%;
+  --radius: 0.75rem;
+}
+[data-theme='dark'] {
+  --background: 216 12% 11%;
+  --foreground: 216 8% 95%;
+  --card: 216 12% 13%;
+  --card-foreground: 216 8% 95%;
+  --popover: 216 12% 13%;
+  --popover-foreground: 216 8% 95%;
+  --primary: 142 46% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 216 10% 17%;
+  --secondary-foreground: 216 8% 95%;
+  --muted: 216 10% 19%;
+  --muted-foreground: 216 8% 80%;
+  --accent: 216 10% 16%;
+  --accent-foreground: 216 8% 95%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 216 8% 95%;
+  --border: 216 10% 19%;
+  --input: 216 10% 17%;
+  --ring: 142 46% 50%;
+}
+
+/* ─── Blue ─────────────────────────────────────────────────────────────────── */
+
+[data-color='blue'] {
+  --background:           212 72% 98%;
+  --foreground:           215 50% 5%;
+  --card:                 212 65% 96%;
+  --card-foreground:      215 50% 5%;
+  --popover:              212 68% 97%;
+  --popover-foreground:   215 50% 5%;
+  --primary:              213 92% 38%;
+  --primary-foreground:   0 0% 100%;
+  --secondary:            212 55% 92%;
+  --secondary-foreground: 215 45% 12%;
+  --muted:                212 50% 93%;
+  --muted-foreground:     213 20% 35%;
+  --accent:               212 58% 94%;
+  --accent-foreground:    215 45% 12%;
+  --border:               212 45% 86%;
+  --input:                212 45% 88%;
+  --ring:                 213 92% 38%;
+}
+[data-theme='dark'][data-color='blue'] {
+  --background:           215 42% 9%;
+  --foreground:           210 25% 92%;
+  --card:                 215 40% 11%;
+  --card-foreground:      210 25% 92%;
+  --popover:              215 40% 11%;
+  --popover-foreground:   210 25% 92%;
+  --primary:              213 90% 58%;
+  --primary-foreground:   220 16% 10%;
+  --secondary:            215 32% 15%;
+  --secondary-foreground: 210 22% 92%;
+  --muted:                215 32% 16%;
+  --muted-foreground:     213 18% 60%;
+  --accent:               215 35% 14%;
+  --accent-foreground:    210 22% 92%;
+  --border:               215 30% 19%;
+  --input:                215 30% 16%;
+  --ring:                 213 90% 58%;
+}
+
+/* ─── Violet ───────────────────────────────────────────────────────────────── */
+
+[data-color='violet'] {
+  --background:           262 70% 98%;
+  --foreground:           262 48% 5%;
+  --card:                 262 62% 96%;
+  --card-foreground:      262 48% 5%;
+  --popover:              262 66% 97%;
+  --popover-foreground:   262 48% 5%;
+  --primary:              262 88% 42%;
+  --primary-foreground:   0 0% 100%;
+  --secondary:            262 52% 92%;
+  --secondary-foreground: 262 42% 12%;
+  --muted:                262 48% 93%;
+  --muted-foreground:     260 18% 35%;
+  --accent:               262 55% 94%;
+  --accent-foreground:    262 42% 12%;
+  --border:               262 42% 86%;
+  --input:                262 42% 88%;
+  --ring:                 262 88% 42%;
+}
+[data-theme='dark'][data-color='violet'] {
+  --background:           262 38% 9%;
+  --foreground:           260 22% 92%;
+  --card:                 262 36% 11%;
+  --card-foreground:      260 22% 92%;
+  --popover:              262 36% 11%;
+  --popover-foreground:   260 22% 92%;
+  --primary:              262 84% 69%;
+  --primary-foreground:   220 16% 10%;
+  --secondary:            262 28% 15%;
+  --secondary-foreground: 260 20% 92%;
+  --muted:                262 28% 16%;
+  --muted-foreground:     260 14% 61%;
+  --accent:               262 32% 14%;
+  --accent-foreground:    260 20% 92%;
+  --border:               262 26% 19%;
+  --input:                262 26% 16%;
+  --ring:                 262 84% 69%;
+}
+
+/* ─── Rose ─────────────────────────────────────────────────────────────────── */
+
+[data-color='rose'] {
+  --background:           346 70% 98%;
+  --foreground:           345 48% 5%;
+  --card:                 346 62% 96%;
+  --card-foreground:      345 48% 5%;
+  --popover:              346 66% 97%;
+  --popover-foreground:   345 48% 5%;
+  --primary:              346 90% 40%;
+  --primary-foreground:   0 0% 100%;
+  --secondary:            346 52% 92%;
+  --secondary-foreground: 345 42% 12%;
+  --muted:                346 48% 93%;
+  --muted-foreground:     345 18% 35%;
+  --accent:               346 55% 94%;
+  --accent-foreground:    345 42% 12%;
+  --border:               346 42% 86%;
+  --input:                346 42% 88%;
+  --ring:                 346 90% 40%;
+}
+[data-theme='dark'][data-color='rose'] {
+  --background:           345 36% 9%;
+  --foreground:           345 22% 92%;
+  --card:                 345 34% 11%;
+  --card-foreground:      345 22% 92%;
+  --popover:              345 34% 11%;
+  --popover-foreground:   345 22% 92%;
+  --primary:              346 85% 62%;
+  --primary-foreground:   220 16% 10%;
+  --secondary:            345 28% 15%;
+  --secondary-foreground: 345 20% 92%;
+  --muted:                345 28% 16%;
+  --muted-foreground:     345 14% 61%;
+  --accent:               345 32% 14%;
+  --accent-foreground:    345 20% 92%;
+  --border:               345 26% 19%;
+  --input:                345 26% 16%;
+  --ring:                 346 85% 62%;
+}
+
+/* ─── Orange ───────────────────────────────────────────────────────────────── */
+
+[data-color='orange'] {
+  --background:           24 75% 98%;
+  --foreground:           20 52% 5%;
+  --card:                 24 68% 96%;
+  --card-foreground:      20 52% 5%;
+  --popover:              24 70% 97%;
+  --popover-foreground:   20 52% 5%;
+  --primary:              24 95% 38%;
+  --primary-foreground:   0 0% 100%;
+  --secondary:            24 58% 92%;
+  --secondary-foreground: 20 46% 12%;
+  --muted:                24 52% 93%;
+  --muted-foreground:     20 20% 35%;
+  --accent:               24 60% 94%;
+  --accent-foreground:    20 46% 12%;
+  --border:               24 48% 86%;
+  --input:                24 48% 88%;
+  --ring:                 24 95% 38%;
+}
+[data-theme='dark'][data-color='orange'] {
+  --background:           20 38% 8%;
+  --foreground:           25 24% 92%;
+  --card:                 20 36% 10%;
+  --card-foreground:      25 24% 92%;
+  --popover:              20 36% 10%;
+  --popover-foreground:   25 24% 92%;
+  --primary:              24 92% 52%;
+  --primary-foreground:   220 16% 10%;
+  --secondary:            22 28% 14%;
+  --secondary-foreground: 25 22% 92%;
+  --muted:                22 28% 15%;
+  --muted-foreground:     22 16% 59%;
+  --accent:               22 32% 13%;
+  --accent-foreground:    25 22% 92%;
+  --border:               22 26% 18%;
+  --input:                22 26% 15%;
+  --ring:                 24 92% 52%;
+}
+
+/* ─── Teal ─────────────────────────────────────────────────────────────────── */
+
+[data-color='teal'] {
+  --background:           174 68% 97%;
+  --foreground:           174 48% 5%;
+  --card:                 174 60% 95%;
+  --card-foreground:      174 48% 5%;
+  --popover:              174 64% 96%;
+  --popover-foreground:   174 48% 5%;
+  --primary:              174 85% 25%;
+  --primary-foreground:   0 0% 100%;
+  --secondary:            174 50% 91%;
+  --secondary-foreground: 174 42% 12%;
+  --muted:                174 46% 92%;
+  --muted-foreground:     174 18% 35%;
+  --accent:               174 52% 93%;
+  --accent-foreground:    174 42% 12%;
+  --border:               174 42% 85%;
+  --input:                174 42% 87%;
+  --ring:                 174 85% 25%;
+}
+[data-theme='dark'][data-color='teal'] {
+  --background:           175 36% 8%;
+  --foreground:           174 22% 92%;
+  --card:                 175 34% 10%;
+  --card-foreground:      174 22% 92%;
+  --popover:              175 34% 10%;
+  --popover-foreground:   174 22% 92%;
+  --primary:              174 80% 42%;
+  --primary-foreground:   220 16% 10%;
+  --secondary:            175 26% 14%;
+  --secondary-foreground: 174 20% 92%;
+  --muted:                175 26% 15%;
+  --muted-foreground:     174 14% 58%;
+  --accent:               175 30% 13%;
+  --accent-foreground:    174 20% 92%;
+  --border:               175 24% 18%;
+  --input:                175 24% 15%;
+  --ring:                 174 80% 42%;
+}

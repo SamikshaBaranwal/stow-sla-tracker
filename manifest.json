@@ -1,0 +1,9 @@
+{
+  "id": "stow-sla-tool",
+  "name": "Stow SLA Tool",
+  "version": "0.9.10",
+  "description": "Upload inbound trip data + CM site mapping, view City / CM / Site stow-SLA-met% with day-wise trend + 3-day Avg Stow SLA %. CM tab is a flat CM list (no City) with store drill-down; Site tab is a flat Site+CM list sorted by D-1 SLA % with VRID drill-down; outlier sites. Per-tab Excel download, plus a single \"Download All Views\" button for one real .xlsx workbook with all 4 views as sheets, each with native Excel row grouping (+/- expand) down to Store or VRID level, real colored headers/pills (Non-DG/DG columns dropped in exports only). Works inside Aki or standalone in any browser.",
+  "icon": "package-check",
+  "capabilities": [],
+  "entry": "index.html"
+}

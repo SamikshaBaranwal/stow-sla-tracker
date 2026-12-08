@@ -1,0 +1,12 @@
+{
+  "name": "@aki/app-ui",
+  "version": "0.2.0",
+  "description": "Shared Tailwind preset, Aki design tokens and Aki's bundled type faces for mini-apps. Mirrors the host appearance so a mini-app's utilities match Aki, follow the SDK data-theme, and are set in the same font as the window.",
+  "type": "module",
+  "exports": {
+    "./tailwind-preset": "./tailwind-preset.js",
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts/fonts.css"
+  },
+  "license": "Apache-2.0"
+}
